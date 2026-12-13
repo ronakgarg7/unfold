@@ -7,6 +7,11 @@
 > `lib/invite.ts`. Personal links: `?to=the%20sharma%20family` writes the guest's name on the cover.
 > RSVPs are only kept in the browser for now.
 
+Event detail popups use `public/haldi.jpg`, `public/sangeet.jpg`, and `public/wedding.jpg`
+for their matching events; Lagan keeps `public/couple.jpg`. Each portrait has a paper-style
+frame without a repeated name caption. The portrait sits above the details on mobile
+and alongside them on desktop. The cover and illustrated rooms remain unchanged.
+
 A journal house: a hand-drawn pop-up book whose rooms fold open one at a time.
 
 - **Full-circle book** — pages radiate from the spine all the way round, like a carousel pop-up

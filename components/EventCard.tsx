@@ -1,7 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { WEDDING, fmtDate, fmtTime, icsFor, type WeddingEvent } from "@/lib/wedding";
+import haldiPhoto from "@/public/haldi.jpg";
+import sangeetPhoto from "@/public/sangeet.jpg";
+import weddingPhoto from "@/public/wedding.jpg";
+import laganPhoto from "@/public/couple.jpg";
+
+const eventPhotos: Record<string, typeof haldiPhoto> = {
+  haldi: haldiPhoto,
+  "ring-sangeet": sangeetPhoto,
+  wedding: weddingPhoto,
+  lagan: laganPhoto,
+};
 
 function downloadIcs(ev: WeddingEvent) {
   const blob = new Blob([icsFor(ev)], { type: "text/calendar" });
@@ -36,39 +48,48 @@ export default function EventCard({ ev, onClose, onRsvp }: { ev: WeddingEvent; o
           <path d="M30 9 C 23 17, 17 23, 9 31" />
         </svg>
       </button>
-      <article className={`ev-card ev-${ev.key}`}>
+      <article className={`ev-card ev-with-photo ev-${ev.key}`}>
         <div className="ev-inner">
-          <div className="ev-hosts">{WEDDING.couple.join(" & ")} invite you to</div>
-          <h2 className="ev-name">{ev.name}</h2>
-          <div className="ev-tagline">{ev.tagline}</div>
-          <p className="ev-welcome">Our celebration will be brighter with you there.</p>
-          <div className="ev-rule" aria-hidden="true" />
-          <dl className="ev-facts">
-            <dt>when</dt>
-            <dd>
-              {fmtDate(ev.start)}
-              <br />
-              {fmtTime(ev.start)} onwards
-            </dd>
-            <dt>where</dt>
-            <dd>
-              {ev.venue}
-              <br />
-              <span className="ev-small">{ev.address}</span>
-            </dd>
-            <dt>wear</dt>
-            <dd>{ev.dress}</dd>
-          </dl>
-          <div className="ev-actions">
-            <a className="ev-stamp" href={map} target="_blank" rel="noreferrer">
-              open the map
-            </a>
-            <button className="ev-stamp" onClick={() => downloadIcs(ev)}>
-              add to calendar
-            </button>
-            <button className="ev-stamp ev-rsvp" onClick={onRsvp}>
-              rsvp
-            </button>
+          <figure className="ev-photo">
+            <Image
+              src={eventPhotos[ev.key]}
+              alt={`${WEDDING.couple.join(" and ")} celebrating ${ev.name}`}
+              sizes="(max-width: 640px) 160px, 280px"
+            />
+          </figure>
+          <div className="ev-details">
+            <div className="ev-hosts">{WEDDING.couple.join(" & ")} invite you to</div>
+            <h2 className="ev-name">{ev.name}</h2>
+            <div className="ev-tagline">{ev.tagline}</div>
+            <p className="ev-welcome">Our celebration will be brighter with you there.</p>
+            <div className="ev-rule" aria-hidden="true" />
+            <dl className="ev-facts">
+              <dt>when</dt>
+              <dd>
+                {fmtDate(ev.start)}
+                <br />
+                {fmtTime(ev.start)} onwards
+              </dd>
+              <dt>where</dt>
+              <dd>
+                {ev.venue}
+                <br />
+                <span className="ev-small">{ev.address}</span>
+              </dd>
+              <dt>wear</dt>
+              <dd>{ev.dress}</dd>
+            </dl>
+            <div className="ev-actions">
+              <a className="ev-stamp" href={map} target="_blank" rel="noreferrer">
+                open the map
+              </a>
+              <button className="ev-stamp" onClick={() => downloadIcs(ev)}>
+                add to calendar
+              </button>
+              <button className="ev-stamp ev-rsvp" onClick={onRsvp}>
+                rsvp
+              </button>
+            </div>
           </div>
         </div>
       </article>

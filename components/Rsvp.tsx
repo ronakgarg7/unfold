@@ -82,7 +82,7 @@ export default function Rsvp({ onClose, preselect }: { onClose: () => void; pres
                 <span>your name</span>
                 <input
                   value={name}
-                  placeholder="the sharma family"
+                  placeholder="the garg family"
                   onChange={(e) => {
                     setName(e.target.value);
                     setError("");

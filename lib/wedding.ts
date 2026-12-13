@@ -8,6 +8,7 @@ export type WeddingEvent = {
   end: string;
   venue: string;
   address: string;
+  mapUrl: string;
   dress: string;
 };
 
@@ -16,28 +17,30 @@ export const WEDDING = {
   initials: "r & m",
   city: "Karauli",
   hosts: "together with their families",
-  rsvpBy: "15 jan 2027",
+  rsvpBy: "1 Feb 2027",
   rsvpWhatsApp: "919636526200",
   events: [
     {
       key: "haldi",
       name: "haldi",
-      tagline: "come get a little yellow",
+      tagline: "splash of haldi before the big pheras",
       start: "2027-02-26T11:00",
       end: "2027-02-26T13:00",
-      venue: "Ashirwad Farmhouse",
+      venue: "Ashirwad Marriage Garden",
       address: "Karauli",
-      dress: "yellow, and clothes you don't mind ruining",
+      mapUrl: "https://maps.app.goo.gl/ZqUe6fBFsB8e9Emv6",
+      dress: "bloom in love and pastel pinks",
     },
     {
       key: "ring-sangeet",
-      name: "ring ceremony, then sangeet",
+      name: "ring ceremony and sangeet",
       tagline: "an evening of promises and dancing",
       start: "2027-02-26T19:00",
       end: "2027-02-26T23:00",
-      venue: "Ashirwad Farmhouse",
+      venue: "Ashirwad Marriage Garden",
       address: "Karauli",
-      dress: "festive, sparkle encouraged",
+      mapUrl: "https://maps.app.goo.gl/ZqUe6fBFsB8e9Emv6",
+      dress: "festive, soft shades for the sweetest beginnings",
     },
     {
       key: "lagan",
@@ -45,19 +48,21 @@ export const WEDDING = {
       tagline: "a morning of blessings",
       start: "2027-02-27T11:00",
       end: "2027-02-27T13:00",
-      venue: "Ashirwad Farmhouse",
+      venue: "Ashirwad Marriage Garden",
       address: "Karauli",
+      mapUrl: "https://maps.app.goo.gl/ZqUe6fBFsB8e9Emv6",
       dress: "traditional",
     },
     {
       key: "wedding",
-      name: "the wedding",
-      tagline: "seven steps, one forever",
+      name: "tying the knot",
+      tagline: "seven pheras, sacred vows and a lifetime of togetherness",
       start: "2027-02-27T19:00",
       end: "2027-02-27T23:00",
-      venue: "Ashirwad Farmhouse",
+      venue: "Ashirwad Marriage Garden",
       address: "Karauli",
-      dress: "traditional, reds and golds welcome",
+      mapUrl: "https://maps.app.goo.gl/ZqUe6fBFsB8e9Emv6",
+      dress: "under the stars, bring the glamour in shimmering traditional wear",
     },
   ] satisfies WeddingEvent[],
 };

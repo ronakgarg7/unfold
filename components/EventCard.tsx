@@ -26,7 +26,7 @@ export default function EventCard({ ev, onClose, onRsvp }: { ev: WeddingEvent; o
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${ev.venue}, ${ev.address}`)}`;
+  const map = ev.mapUrl;
 
   return (
     <div className={`cu ${leaving ? "leaving" : ""}`} onPointerDown={(e) => e.target === e.currentTarget && close()}>

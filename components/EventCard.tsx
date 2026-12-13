@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { WEDDING, fmtDate, fmtTime, icsFor, type WeddingEvent } from "@/lib/wedding";
 import haldiPhoto from "@/public/haldi.jpg";
-import sangeetPhoto from "@/public/sangeet.jpg";
-import weddingPhoto from "@/public/wedding.jpg";
-import laganPhoto from "@/public/couple.jpg";
+import sangeetPhoto from "@/public/couple.jpg";
+import weddingPhoto from "@/public/wedding.png";
+import laganPhoto from "@/public/lagan.png";
 
 const eventPhotos: Record<string, typeof haldiPhoto> = {
   haldi: haldiPhoto,

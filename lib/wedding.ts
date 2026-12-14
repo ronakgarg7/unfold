@@ -18,7 +18,6 @@ export const WEDDING = {
   city: "Karauli",
   hosts: "together with their families",
   rsvpBy: "1 Feb 2027",
-  rsvpWhatsApp: "919636526200",
   events: [
     {
       key: "haldi",

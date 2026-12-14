@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { WEDDING, fmtDay, getGuest } from "@/lib/wedding";
 
 /**
- * The RSVP card. Creates a prefilled WhatsApp message for guests to send.
+ * The RSVP card. Saves guest replies to the wedding RSVP sheet.
  */
 export default function Rsvp({ onClose, preselect }: { onClose: () => void; preselect?: string }) {
   const [name, setName] = useState(getGuest());
@@ -12,7 +12,8 @@ export default function Rsvp({ onClose, preselect }: { onClose: () => void; pres
   const [guests, setGuests] = useState(1);
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
-  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
   const close = () => {
@@ -28,26 +29,30 @@ export default function Rsvp({ onClose, preselect }: { onClose: () => void; pres
 
   const toggle = (k: string) => setEvents((list) => (list.includes(k) ? list.filter((x) => x !== k) : [...list, k]));
 
-  const send = () => {
+  const send = async () => {
     if (!name.trim()) return setError("tell us who you are");
     if (events.length === 0) return setError("tick at least one event, or say a sad no below");
-    const reply = { name: name.trim(), events, guests, note: note.trim() };
-    const attending = WEDDING.events
-      .filter((event) => reply.events.includes(event.key))
-      .map((event) => `${event.name} (${fmtDay(event.start)})`)
-      .join(", ");
-    const message = [
-      `Wedding RSVP — ${WEDDING.couple.join(" & ")}`,
-      `Name: ${reply.name}`,
-      `Attending: ${attending}`,
-      `Number attending: ${reply.guests}`,
-      reply.note && `Note: ${reply.note}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    const url = `https://wa.me/${WEDDING.rsvpWhatsApp}?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-    setWhatsappUrl(url);
+    setSubmitting(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name.trim(), events, guests, note: note.trim() }),
+      });
+      const result = (await response.json()) as { error?: string };
+      if (!response.ok) throw new Error(result.error || "we couldn't save your reply. please try again");
+      setSubmitted(true);
+    } catch (submissionError) {
+      setError(
+        submissionError instanceof Error
+          ? submissionError.message
+          : "we couldn't save your reply. please try again",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -60,19 +65,13 @@ export default function Rsvp({ onClose, preselect }: { onClose: () => void; pres
       </button>
       <article className="ev-card ev-rsvp-card">
         <div className="ev-inner">
-          {whatsappUrl ? (
+          {submitted ? (
             <div className="rsvp-thanks">
               <div className="rsvp-seal" aria-hidden="true">
                 {WEDDING.initials}
               </div>
-              <h2 className="ev-name">one last step</h2>
-              <p className="ev-tagline">your RSVP is ready in WhatsApp. review it and tap send to confirm.</p>
-              <a className="ev-stamp ev-rsvp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                open WhatsApp
-              </a>
-              <button className="ev-stamp" onClick={() => setWhatsappUrl("")}>
-                change my reply
-              </button>
+              <h2 className="ev-name">thank you</h2>
+              <p className="ev-tagline">your reply has been added to our RSVP sheet.</p>
             </div>
           ) : (
             <>
@@ -126,8 +125,8 @@ export default function Rsvp({ onClose, preselect }: { onClose: () => void; pres
               </label>
               <div className="ev-actions">
                 {error && <span className="cu-error">{error}</span>}
-                <button className="ev-stamp ev-rsvp" onClick={send}>
-                  send my reply
+                <button className="ev-stamp ev-rsvp" onClick={send} disabled={submitting}>
+                  {submitting ? "sending..." : "send my reply"}
                 </button>
               </div>
             </>

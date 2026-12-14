@@ -5,7 +5,7 @@
 > for the date, venue, dress code, a map link and an add-to-calendar file, and RSVP from the top
 > right. Names, dates and places live in `lib/wedding.ts` (mock data for now), the rooms in
 > `lib/invite.ts`. Personal links: `?to=the%20sharma%20family` writes the guest's name on the cover.
-> RSVPs are only kept in the browser for now.
+> RSVPs are written to a Google Sheet through a Google Apps Script web app.
 
 Event detail popups use `public/haldi.jpg`, `public/wedding.png`, and `public/lagan.png`
 for their matching events; Sangeet uses `public/couple.jpg`. Each portrait has a paper-style
@@ -45,6 +45,15 @@ npm run dev
 
 Open http://localhost:3000. Arrow keys or the side arrows page through rooms, drag sideways to
 flip, Enter / double-click opens and closes the book.
+
+### RSVP Google Sheet setup
+
+1. Create a Google Sheet, then open **Extensions → Apps Script**.
+2. Replace the editor contents with [`scripts/google-sheets-rsvp.gs`](./scripts/google-sheets-rsvp.gs).
+3. Deploy the script as a **Web app**, executing as yourself and allowing access to anyone. Copy the deployed web app URL ending in `/exec`.
+4. Set `GOOGLE_SHEETS_WEB_APP_URL` to that URL in `.env.local` for local work and in the hosting provider's environment settings for production.
+
+The script creates an `RSVPs` tab with a bold header row on the first submission. Each accepted reply adds one row.
 
 ## How it's built
 
